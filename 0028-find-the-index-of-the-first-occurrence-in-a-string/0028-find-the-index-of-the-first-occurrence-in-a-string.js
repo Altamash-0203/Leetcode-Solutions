@@ -4,21 +4,24 @@
  * @return {number}
  */
 var strStr = function(haystack, needle) {
-    let char = {};
-
-    if (haystack === needle) return 0;
-
-    for (let i = 0; i <= haystack.length - needle.length; i++) {
-        let ch = "";
-
-        for (let j = i; j < i + needle.length; j++) {
-            ch += haystack[j];
+for(let i=0;i<haystack.length;i++){
+    let j=0
+if(haystack[i]==needle[0]){
+    while(j<needle.length){
+        if(haystack[i+j] == needle[j])
+        {
+            j++
         }
-
-        if (ch === needle) {
-            return i;
+        else{
+            break
         }
     }
+         if (j === needle.length) {
+                return i;
 
-    return -1;
+    }
+}
+}
+
+return -1
 };
